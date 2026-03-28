@@ -2,40 +2,44 @@
 
 # 🧹 Deep Cleaning Protocol
 
-> **Document Classification: Security Standard**
+> **Document Classification: Level-3 Security**
 > 
-> Execution flow of the `aios_deep_cleaner.py` Reaper Daemon. The ultimate cleanup engine that leaves absolutely no trace after every session.
+> This page defines the "Teardown" mechanics of the **OmniClaw Syndicate**, ensuring the system leaves absolutely zero footprint (ghosting) after executing a directive.
 
 </div>
 
 ---
 
-## 1. Ephemeral Principle
+## 1. The "Ghost" Principle
 
-The AI OS generates dozens of temporary files, caches, and environment variables during runtime. If your machine shuts down abruptly, these remnants become security vulnerabilities. 
-The Deep Cleaning Protocol ensures that: **When the session ends, everything returns to the void.**
+OmniClaw is designed to be ephemeral. Running heavy local AI tools usually leaves behind gigabytes of cache, temporary images, and zombie background processes. OmniClaw operates as a "Ghost": it materializes to do the work, and completely vanishes when finished.
 
----
+## 2. The Teardown Mandates
 
-## 2. Annihilation Targets
+The `omniclaw_cleaner.py` daemon enforces three strict mandates at the end of every workflow or terminal exit:
 
-The `aios_deep_cleaner.py` Daemon automatically triggers upon Terminal closure or via the `aios --clean` command:
+1.  **RAM Flushing:** Locates and forcefully terminates any orphaned Tier-2 background processes (e.g., lingering Headless Chrome instances from Dept 13).
+2.  **Directory Wiping:** Permanently deletes the `/.omniclaw_temp` directory, destroying all raw scraped data, parsed PDFs, and intermediate code drafts.
+3.  **Variable Purge:** Unsets all exported environment variables from the current shell session.
 
-*   **Temporary Sandbox (`/.aios_temp`):** Recursively deletes (`rm -rf`) all half-rendered images, partially scraped PDFs, or experimental code executions.
-*   **Working Memory:** Wipes the `working_memory.db` file (retaining only the long-term Graph RAG data).
-*   **RAM Teardown:** Forces the OS to reclaim all RAM occupied by hibernating Tier-2 Plugins.
+## 3. The Teardown Execution Flow
 
----
+```mermaid
+sequenceDiagram
+    participant DIR as Directive
+    participant OS as OmniClaw OS
+    participant CLEAN as omniclaw_cleaner.py
+    participant SYS as Local System
 
-## 3. Sanitize Git Commits
-
-This is the most ruthless feature executed by Dept 22 in coordination with the Cleaner:
-If the system detects that an AI accidentally committed a file containing sensitive credentials during the session, the Cleaner executes this script:
-
-```bash
-git filter-repo --path-match <leaked_file> --invert-paths --force
+    DIR->>OS: "Task Completed. Closing Session."
+    OS->>CLEAN: "Trigger Global Teardown"
+    CLEAN->>SYS: "SIGKILL all orphaned sub-processes"
+    CLEAN->>SYS: "rm -rf /.omniclaw_temp"
+    CLEAN->>SYS: "Flush System ENV variables"
+    SYS-->>CLEAN: "System Purged."
+    CLEAN-->>OS: "Zero Footprint Confirmed."
+    OS->>DIR: "Shutdown Successful."
 ```
-The local Git history is entirely rewritten and shredded, destroying the evidence before you can Push it to GitHub.
 
 <br>
 
