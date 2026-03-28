@@ -4,7 +4,7 @@
 
 > **Document Classification: Level-1 Core**
 > 
-> This page specifies the core architecture of **AI OS CORP**, defining how the system connects Master AIs (LLMs) with physical local resources (Local Environment).
+> This page specifies the core architecture of the **OmniClaw Syndicate**, defining how the system connects Master AIs (LLMs) with physical local resources (Local Environment).
 
 </div>
 
@@ -12,22 +12,22 @@
 
 ## 1. Design Philosophy: Local Monolithic
 
-Unlike the highly fragmented Microservices trend, AI OS strictly follows a **Local Monolithic** architecture. Why?
+Unlike the highly fragmented Microservices trend, OmniClaw strictly follows a **Local Monolithic** architecture. Why?
 
 *   **🎯 Single Source of Truth:** The Core, Plugins, and Agents (Departments) are entirely packaged within a single repository. You don't need to clone dozens of repos to run the system.
 *   **⚡ Zero-Latency:** The Master AI communicates directly with sub-agents via Function Calls on the same File System, completely eliminating Network I/O latency.
-*   **🚀 Universal Bootstrapper:** The monolithic design allows the `aios` command to bootstrap the entire ecosystem, inject extensions, and load models in a single execution.
+*   **🚀 Universal Bootstrapper:** The monolithic design allows the `omniclaw` command to bootstrap the entire ecosystem, inject extensions, and load models in a single execution.
 
 ---
 
 ## 2. Master AI Routing Protocol
 
-AI OS is not merely an LLM. It acts as a **Middleware Operating System** bridging humans and the AI Agent network.
+OmniClaw is not merely an LLM. It acts as a **Middleware Operating System** bridging humans and the AI Agent network.
 
 ```mermaid
 graph TD
     CEO[CEO / Director] -->|Text/Voice Command| UI(Frontend Layer: Claude CLI / Cursor / Gemini)
-    UI --> KERNEL{Router Layer: AI OS Kernel}
+    UI --> KERNEL{Router Layer: OmniClaw Kernel}
     KERNEL -->|Analyze & Route| D10[Dept 10: Strix Security]
     KERNEL -->|Analyze & Route| D13[Dept 13: Nova Research]
     KERNEL -->|Analyze & Route| D20[Dept 20: Content Intake]
@@ -51,9 +51,9 @@ The system operates on an **Ephemeral (Ghost)** principle—leaving absolutely n
 
 | Phase | Trigger Source | Core Activity |
 | :--- | :--- | :--- |
-| **1. Spin Up** | `aios` command | Loads Graph RAG (Memory), authenticates API Keys (RAM only), establishes MCP bridge. |
-| **2. Execution** | Task Processing | Master AI invokes departments. Intermediate data is generated and sandboxed in `/.aios_temp`. |
-| **3. Teardown** | Terminal Close | The `aios_deep_cleaner.py` daemon awakens. Wipes `/.aios_temp`, flushes env vars, and sanitizes Git Commits to prevent API Key leaks. |
+| **1. Spin Up** | `omniclaw` command | Loads Graph RAG (Memory), authenticates API Keys (RAM only), establishes MCP bridge. |
+| **2. Execution** | Task Processing | Master AI invokes departments. Intermediate data is generated and sandboxed in `/.omniclaw_temp`. |
+| **3. Teardown** | Terminal Close | The `omniclaw_cleaner.py` daemon awakens. Wipes `/.omniclaw_temp`, flushes env vars, and sanitizes Git Commits to prevent API Key leaks. |
 
 <br>
 
