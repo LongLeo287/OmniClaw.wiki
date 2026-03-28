@@ -20,13 +20,13 @@ You don't need to manually start individual agents or manage multiple terminal w
 
 ```mermaid
 flowchart TD
-    START([User types: omniclaw]) --> ENV[1. Environment Verification]
-    ENV --> SECURE{2. API Key Check (RAM)}
-    SECURE -- Missing/Invalid --> HALT[System Halt - Dept 10 Warning]
-    SECURE -- Valid --> MEM[3. Mount Cognitive Memory]
-    MEM --> PLUG[4. Register Tier-1 Plugins]
-    PLUG --> AWAKE(((5. Master Router Online)))
-    AWAKE --> READY[Awaiting Directives]
+    START(["User types: omniclaw"]) --> ENV["1. Environment Verification"]
+    ENV --> SECURE{"2. API Key Check (RAM)"}
+    SECURE -- Missing/Invalid --> HALT["System Halt - Dept 10 Warning"]
+    SECURE -- Valid --> MEM["3. Mount Cognitive Memory"]
+    MEM --> PLUG["4. Register Tier-1 Plugins"]
+    PLUG --> AWAKE((("5. Master Router Online")))
+    AWAKE --> READY["Awaiting Directives"]
 ```
 
 ---
