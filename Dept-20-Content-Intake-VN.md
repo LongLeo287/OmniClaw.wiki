@@ -26,10 +26,10 @@ Khi Sếp ném một mớ tài liệu vào hệ thống, Dept 20 sẽ chạy qua
 
 ```mermaid
 graph LR
-    A[Dữ Liệu Thô (PDF, Word, HTML)] -->|Bước 1| B(Bộ Trích Xuất - Extractor)
-    B -->|Bước 2| C(Bộ Lọc Nhiễu - Noise Filter)
-    C -->|Bước 3| D[Markdown Tinh Khiết]
-    D -.->|Lưu trữ| E[(Graph RAG Memory)]
+    A["Dữ Liệu Thô (PDF, Word, HTML)"] -->|Bước 1| B("Bộ Trích Xuất - Extractor")
+    B -->|Bước 2| C("Bộ Lọc Nhiễu - Noise Filter")
+    C -->|Bước 3| D["Markdown Tinh Khiết"]
+    D -.->|Lưu trữ| E[("Graph RAG Memory")]
 ```
 
 *   **Bước 1:** Dùng các thư viện chuyên dụng (PyMuPDF, BeautifulSoup) để bóc tách text thô.
