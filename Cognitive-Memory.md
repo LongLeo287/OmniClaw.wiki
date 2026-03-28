@@ -1,50 +1,44 @@
 <div align="center">
 
-# 🧠 Cognitive Memory System
+# 🧠 Cognitive Memory (Graph RAG)
 
-> **Document Classification: Level-2 Core**
+> **Document Classification: Level-1 Core**
 > 
-> Specification of the long-term context storage and retrieval system of AI OS, utilizing Graph RAG technology to help Agents remember past sessions without violating Zero-Trust principles.
+> This page outlines the shared memory architecture of the **OmniClaw Syndicate**, utilizing Graph-based Retrieval-Augmented Generation (Graph RAG) to maintain context across strictly isolated Departments.
 
 </div>
 
 ---
 
-## 1. Graph RAG Mechanism
+## 1. Design Philosophy: Relational Context
 
-Instead of relying solely on standard Vector Databases (which suffer from context drift), AI OS CORP utilizes a **Graph RAG** architecture (backed by `LightRAG`).
+Standard AI agents use linear conversation history or simple Vector Databases. OmniClaw upgrades this to a **Graph RAG** system (powered by LightRAG architecture).
 
-* **Entities & Relations:** Every piece of data you input (Code, docs, chat history) is parsed into "Entities" (e.g., `Boss`, `Project X`, `API Key Y`) and connected via "Relation Arrows".
-* **Non-linear Retrieval:** When you ask, *"What config did I mention for Project X last week?"*, the system doesn't just do keyword matching; it traverses the graph network to pull the exact sequence of related events.
-
----
-
-## 2. Memory Tiers
-
-To optimize speed and security, AI OS Memory is divided into 2 layers:
-
-1.  **Working Memory (Short-term):** Stored directly on RAM during a Session. Contains current conversational context and temporary API Keys. Completely flushed when the Terminal is closed.
-2.  **Cold Storage (Long-term):** Stored as `.graphml` and local SQLite files. Contains only **Knowledge Items (KIs)**. Strictly prohibits the storage of sensitive data (Passwords, Keys).
+*   **Entity Mapping:** It doesn't just store text; it extracts entities (People, Tools, Concepts) and maps how they relate to each other.
+*   **Silent Collaboration:** Because Departments are forbidden from talking to each other directly (Zero-Trust protocol), they leave "notes" in the Graph Database. Subsequent Departments can query these notes to gain instant context without breaking isolation.
 
 ---
 
-## 3. Read/Write Memory Flow
+## 2. Inter-Departmental Knowledge Flow
 
 ```mermaid
 graph LR
-    A[User Prompt] --> B{AI OS Router}
-    B -->|Step 1: Scan Graph| C[(Graph RAG Database)]
-    C -.->|Step 2: Inject Long-term Context| B
-    B -->|Step 3: Send Prompt + Context| D[Master AI / LLM]
-    D -.->|Step 4: Update New Memories| C
+    D13[Dept 13: Web Scraper] -->|Extracts Facts| GRAPH[(Graph Database)]
+    D20[Dept 20: PDF Parser] -->|Extracts Concepts| GRAPH
+    GRAPH -.->|Provides Context| ROUTER{Master Router}
+    ROUTER -->|Passes Context| D22[Dept 22: Operations]
 ```
 
 ---
 
-## 4. Local Privacy
+## 3. Memory Volatility
 
-* The entire Memory Graph is encrypted and hard-locked within the root directory of the Local drive.
-* Agents are forbidden from passing this data block to external APIs (like OpenAI or Anthropic). They may only extract the strictly necessary Nodes to save Tokens and prevent leakage.
+To ensure security, memory is split into distinct storage lifespans:
+
+| Memory Type | Storage Medium | Lifespan | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Short-Term** | RAM | Ephemeral (Session only) | Holds current execution context. Completely flushed upon terminal exit. |
+| **Long-Term** | Disk (`/.omniclaw_graph`) | Persistent | Stores structural knowledge. Can be completely wiped manually by Dept 10 at any time. |
 
 <br>
 
