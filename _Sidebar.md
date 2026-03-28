@@ -19,9 +19,14 @@
 *   [Dept 20: Content Intake](Dept-20-Content-Intake-VN)
 *   [Dept 22: Operations](Dept-22-Operations-VN)
 
-**3. Hướng Dẫn Kỹ Sư**
+**3. An Ninh Hệ Thống**
+*   [Lá Chắn Không Gian (Zero-Trust)](Zero-Trust-Model-VN)
+*   [Quy Trình Hủy Diệt (Deep Cleaning)](Deep-Cleaning-VN)
+
+**4. Hướng Dẫn Tích Hợp**
 *   [Tích Hợp IDE Đa Nền Tảng](Cross-Platform-IDE-VN)
 *   [Xây Dựng Custom Agent](Custom-Agent-Framework-VN)
+*   [Phát Triển Tier-2 Plugin](Tier-2-Plugin-Dev-VN)
 
 ---
 
@@ -39,9 +44,14 @@
 *   [Dept 20: Content Intake](Dept-20-Content-Intake)
 *   [Dept 22: Operations](Dept-22-Operations)
 
-**3. Developer Guides**
+**3. Security & Privacy**
+*   [Zero-Trust Model](Zero-Trust-Model)
+*   [Deep Cleaning Protocol](Deep-Cleaning)
+
+**4. Developer Integration**
 *   [Cross-Platform IDE Integration](Cross-Platform-IDE)
 *   [Custom Agent Framework](Custom-Agent-Framework)
+*   [Tier-2 Plugin Development](Tier-2-Plugin-Dev)
 
 ---
 *💡 AI OS CORP Knowledge Base*
