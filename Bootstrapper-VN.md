@@ -10,7 +10,7 @@
 
 ---
 
-## 1. Điểm Điểm Hỏa Duy Nhất
+## 1. Điểm Kích Hoạt Duy Nhất
 
 Bạn không cần phải tự tay bật từng đặc vụ hay quản lý nhiều cửa sổ terminal. Cỗ máy Khởi động Đa năng hoạt động như trình nạp nhân hệ điều hành (kernel loader). Chỉ cần gõ lệnh `omniclaw`, một chuỗi khởi động tự động và cực kỳ bảo mật sẽ được kích hoạt.
 
@@ -20,13 +20,13 @@ Bạn không cần phải tự tay bật từng đặc vụ hay quản lý nhi�
 
 ```mermaid
 flowchart TD
-    START([Người dùng gõ: omniclaw]) --> ENV[1. Xác minh Môi trường]
-    ENV --> SECURE{2. Kiểm tra API Key (RAM)}
-    SECURE -- Thiếu/Sai --> HALT[Dừng Hệ Thống - Dept 10 Cảnh báo]
-    SECURE -- Hợp lệ --> MEM[3. Gắn Trí nhớ Đồ thị (Mount)]
-    MEM --> PLUG[4. Đăng ký Plugin Tier-1]
-    PLUG --> AWAKE(((5. Master Router Trực tuyến)))
-    AWAKE --> READY[Sẵn sàng nhận Chỉ thị]
+    START(["Người dùng gõ: omniclaw"]) --> ENV["1. Xác minh Môi trường"]
+    ENV --> SECURE{"2. Kiểm tra API Key (RAM)"}
+    SECURE -- Thiếu/Sai --> HALT["Dừng Hệ Thống - Dept 10 Cảnh báo"]
+    SECURE -- Hợp lệ --> MEM["3. Gắn Trí nhớ Đồ thị (Mount)"]
+    MEM --> PLUG["4. Đăng ký Plugin Tier-1"]
+    PLUG --> AWAKE((("5. Master Router Trực tuyến")))
+    AWAKE --> READY["Sẵn sàng nhận Chỉ thị"]
 ```
 
 ---
