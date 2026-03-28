@@ -2,50 +2,44 @@
 
 # 🧠 Hệ Thống Trí Nhớ (Cognitive Memory)
 
-> **Phân Loại Tài Liệu: Lõi Cấp 2 (Level-2 Core)**
+> **Phân Loại Tài Liệu: Lõi Cấp 1 (Level-1 Core)**
 > 
-> Đặc tả hệ thống lưu trữ và truy xuất ngữ cảnh dài hạn (Long-term Memory) của AI OS, ứng dụng công nghệ Graph RAG để giúp các Đặc vụ (Agents) ghi nhớ các phiên làm việc trong quá khứ mà không vi phạm nguyên tắc Zero-Trust.
+> Trang này phác thảo kiến trúc bộ nhớ dùng chung của **Tập đoàn OmniClaw**, sử dụng công nghệ Graph RAG (Truy xuất Tăng cường bằng Đồ thị) để duy trì ngữ cảnh giữa các Phòng ban bị cô lập nghiêm ngặt.
 
 </div>
 
 ---
 
-## 1. Cơ Chế Graph RAG (Đồ Thị Tri Thức)
+## 1. Triết Lý Thiết Kế: Ngữ Cảnh Quan Hệ
 
-Thay vì chỉ dùng Vector Database thông thường (dễ bị trôi ngữ cảnh), AI OS CORP sử dụng cấu trúc **Graph RAG** (được hậu thuẫn bởi kiến trúc `LightRAG`).
+Các đặc vụ AI thông thường chỉ dùng lịch sử chat tuyến tính hoặc Vector DB đơn giản. OmniClaw nâng cấp lên hệ thống **Graph RAG** (được trợ lực bởi kiến trúc LightRAG).
 
-* **Thực Thể & Mối Quan Hệ (Entities & Relations):** Mọi dữ liệu Sếp nạp vào (Code, tài liệu, lịch sử chat) đều được AI OS bóc tách thành các "Thực thể" (Ví dụ: `Sếp`, `Dự án X`, `API Key Y`) và nối chúng lại bằng các "Mũi tên quan hệ".
-* **Truy Xuất Phi Tuyến Tính:** Khi Sếp hỏi *"Tuần trước tôi đã dặn cấu hình cái gì cho Dự án X?"*, hệ thống không tìm kiếm theo từ khóa, mà nó sẽ dò dọc theo mạng lưới đồ thị để lôi ra chính xác chuỗi sự kiện liên quan.
-
----
-
-## 2. Phân Cấp Trí Nhớ (Memory Tiers)
-
-Để tối ưu hóa tốc độ và bảo mật, Trí nhớ của AI OS được chia làm 2 tầng:
-
-1.  **Trí Nhớ Ngắn Hạn (Working Memory):** Lưu trực tiếp trên RAM trong một Phiên làm việc (Session). Chứa các ngữ cảnh giao tiếp hiện tại, API Keys tạm thời. Sẽ bị xóa sổ hoàn toàn (Flush) khi tắt Terminal.
-2.  **Trí Nhớ Dài Hạn (Cold Storage):** Lưu trữ dưới dạng các tệp `.graphml` và SQLite cục bộ. Chỉ chứa **Trí tuệ đúc kết (Knowledge Items)**, tuyệt đối không lưu thông tin nhạy cảm (Passwords, Keys).
+*   **Lập Bản Đồ Thực Thể:** Nó không chỉ lưu văn bản; nó trích xuất các Thực thể (Người, Công cụ, Khái niệm) và vẽ sơ đồ mối quan hệ giữa chúng.
+*   **Hợp Tác Trong Im Lặng:** Vì các Phòng ban bị cấm nói chuyện trực tiếp với nhau (Quy tắc Zero-Trust), chúng sẽ để lại "ghi chú" trong Cơ sở dữ liệu Đồ thị. Các Phòng ban đi sau có thể truy vấn các ghi chú này để nắm bắt ngữ cảnh ngay lập tức mà không phá vỡ sự cô lập.
 
 ---
 
-## 3. Luồng Ghi/Đọc Trí Nhớ
+## 2. Luồng Chia Sẻ Tri Thức Liên Phòng Ban
 
 ```mermaid
 graph LR
-    A[Lệnh của Sếp] --> B{AI OS Router}
-    B -->|Bước 1: Quét Đồ Thị| C[(Cơ sở dữ liệu Graph RAG)]
-    C -.->|Bước 2: Bơm Ngữ Cảnh Dài Hạn| B
-    B -->|Bước 3: Gửi Lệnh + Ngữ Cảnh| D[Master AI / LLM]
-    D -.->|Bước 4: Cập Nhật Trí Nhớ Mới| C
+    D13[Dept 13: Cào Dữ Liệu Web] -->|Trích xuất Sự kiện| GRAPH[(Database Đồ Thị)]
+    D20[Dept 20: Bóc Tách PDF] -->|Trích xuất Khái niệm| GRAPH
+    GRAPH -.->|Cung cấp Ngữ cảnh| ROUTER{Master Router}
+    ROUTER -->|Bơm Ngữ cảnh| D22[Dept 22: Vận Hành]
 ```
 
 ---
 
-## 4. Bảo Mật Cục Bộ (Local Privacy)
+## 3. Tính Biến Động Của Bộ Nhớ
 
-* Toàn bộ Đồ thị Trí nhớ được mã hóa và khóa cứng trong thư mục gốc của ổ cứng Local.
-* Các Đặc vụ không được phép mang khối dữ liệu này gọi ra bất kỳ API bên ngoài nào (như OpenAI hay Anthropic) mà chỉ trích xuất các Node (điểm nối) thực sự cần thiết để tiết kiệm Token và tránh rò rỉ.
+Để đảm bảo an ninh, trí nhớ được chia thành các vòng đời lưu trữ riêng biệt:
+
+| Loại Trí Nhớ | Phương Tiện Lưu Trữ | Vòng Đời | Mục Đích |
+| :--- | :--- | :--- | :--- |
+| **Ngắn Hạn** | RAM | Phù du (Chỉ trong phiên làm việc) | Lưu ngữ cảnh thực thi hiện tại. Xóa sạch hoàn toàn khi tắt Terminal. |
+| **Dài Hạn** | Ổ cứng (`/.omniclaw_graph`) | Lưu Trữ Mềm | Lưu kiến thức cấu trúc. Có thể bị Dept 10 ra lệnh xóa sạch thủ công bất cứ lúc nào. |
 
 <br>
 
-**[⬅️ Quay Lại Trang Chủ Tiếng Việt (Home VN)](Home-VN)**
+**[⬅️ Quay lại Trang Chủ Tiếng Việt](Home-VN)**
