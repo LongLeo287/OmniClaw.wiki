@@ -6,7 +6,9 @@
 
 ---
 
-### Index
+### 🇺🇸 Index
+
+* 🗺️ [**Master System Architecture**](Master-Index)
 
 **1. Core Architecture**
 * [Monolithic OS Design](Monolithic-OS-Design)
@@ -31,7 +33,9 @@
 
 ---
 
-### Mục Lục
+### 🇻🇳 Tiếng Việt
+
+* 🗺️ [**Sơ đồ Tổng thể Tập đoàn**](Master-Index-VN)
 
 **1. Kiến Trúc Lõi**
 * [Kiến Trúc Nguyên Khối (Monolithic)](Monolithic-OS-Design-VN)
