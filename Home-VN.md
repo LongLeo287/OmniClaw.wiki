@@ -21,4 +21,4 @@ Mục tiêu của OmniClaw không phải là tạo ra một "Chatbot thông minh
     *   *Cách các phòng ban chia sẻ thông tin mà không cần chat trực tiếp với nhau thông qua cơ sở dữ liệu đồ thị.*
 
 ---
-> **Lưu ý dành cho Lính mới:** Nếu bạn muốn đóng góp code hoặc tạo một Đặc vụ (Agent) mới, vui lòng đọc kỹ file `CONTRIBUTING-vn.md` ở thư mục gốc trước khi can thiệp vào lõi hệ thống.
+> **Lưu ý dành cho Lính mới:** Nếu bạn muốn đóng góp code hoặc tạo một Đặc vụ (Agent) mới, vui lòng đọc kỹ file [CONTRIBUTING-vn.md](https://github.com/LongLeo287/OmniClaw/blob/main/CONTRIBUTING-vn.md) ở thư mục gốc trước khi can thiệp vào lõi hệ thống.
