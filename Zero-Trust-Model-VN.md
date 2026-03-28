@@ -1,31 +1,56 @@
 <div align="center">
 
-# 🛡️ Lá Chắn Không Gian (Zero-Trust Model)
+# 🛡️ Lá Chắn Không Gian (Zero-Trust)
 
-> **Phân Loại Tài Liệu: Tiêu Chuẩn Bảo Mật (Security Standard)**
+> **Phân Loại Tài Liệu: An Ninh Cấp 3 (Level-3 Security)**
 > 
-> Quy định sống còn của AI OS CORP về việc cách ly dữ liệu cục bộ (Local Data) khỏi môi trường Internet, đảm bảo tuyệt đối không có dữ liệu nhạy cảm nào bị tuồn ra ngoài.
+> Tài liệu này thiết lập học thuyết bảo mật nền tảng của **Tập đoàn OmniClaw**. Nó quy định rằng không có bất kỳ Đặc vụ, Plugin hay khối dữ liệu nào được mặc định tin tưởng trong môi trường cục bộ.
 
 </div>
 
 ---
 
-## 1. Triết Lý Không Tin Tưởng (Zero-Trust Philosophy)
+## 1. Mối Đe Dọa Của AI Tự Trị
 
-AI OS vận hành dựa trên nguyên tắc: **Không tin tưởng bất kỳ API bên ngoài nào, kể cả OpenAI, Anthropic hay Google.** 
+Khi trao cho AI khả năng chạy lệnh shell và ghi file trên máy tính cá nhân, rủi ro xảy ra thảm họa (vô tình xóa file, rò rỉ API key lên GitHub, hoặc chạy nhầm mã độc vừa cào trên mạng) là cực kỳ lớn.
 
-Các Master AI (LLMs) chỉ được xem là "Bộ não suy luận" mù lòa. Chúng chỉ được phép nhận chính xác những đoạn text đã được gạn lọc để xử lý, chứ không bao giờ được cấp quyền đọc toàn bộ ổ cứng Local của Sếp.
+OmniClaw vô hiệu hóa rủi ro này thông qua **Kiến trúc Zero-Trust (Không tin tưởng ai)**: "Không bao giờ tin tưởng, luôn luôn xác minh."
 
----
+## 2. Ba Trụ Cột An Ninh Cục Bộ
 
-## 2. Giao Thức Cách Ly (Isolation Protocol)
+1.  **Cách Ly Phòng Ban (Air-Gapped):** Các Phòng ban không thể giao tiếp trực tiếp. Nếu Dept 13 cào nhầm một script chứa mã độc, nó không thể tự ý chuyển cho Dept 22 để chạy. Mọi dữ liệu phải đi qua Master AI để khử trùng.
+2.  **Tính Bay Hơi Của API Key:** File `.env` bị khóa ở chế độ "Chỉ đọc" khi khởi động. Các Key được nạp thẳng vào RAM, mã hóa và không bao giờ được ghi ra các file tạm hay xuất hiện trong log.
+3.  **Trạm Kiểm Soát "CEO Override":** Các hành động phá hủy (xóa file, sửa hệ thống) bắt buộc phải có sự xác nhận của con người (Y/N) trên terminal trước khi Dept 22 được phép hành động.
 
-Để hiện thực hóa Lá Chắn Không Gian, mọi Đặc vụ (Agent) phải tuân thủ 3 lớp rào cản:
+## 3. Ranh Giới Hộp Cát (Sandbox)
 
-1.  **Dữ liệu Mật mã hóa tĩnh:** Các file nhạy cảm (như file `.env` chứa API Key, file mật khẩu) không bao giờ được đưa vào vector database để RAG đọc.
-2.  **Cấm Gửi Nguyên Tệp (No-Payload-Upload):** Khi Sếp yêu cầu AI "Tóm tắt file Excel tài chính này", hệ thống sẽ chạy Python cục bộ để đọc các con số, biến nó thành đoạn text rút gọn, rồi mới gửi đoạn text đó cho Master AI tóm tắt. Khung dữ liệu gốc không bao giờ rời khỏi máy.
-3.  **Tường Lửa Đặc Vụ (Agent Firewall):** Bất kỳ lệnh `requests.post()` hoặc `curl` nào từ các Đặc vụ trỏ ra ngoài Internet đều bị Dept 10 (Strix Security) giám sát. Nếu phát hiện payload có chứa chuỗi mã giống API Key, quá trình bị `KILL` ngay lập tức.
+```mermaid
+flowchart TD
+    subgraph "Vùng Không Đáng Tin (Bên Ngoài)"
+        WEB["Internet / URLs"]
+        USER["Tệp Lạ"]
+    end
+
+    subgraph "Hộp Cát OmniClaw (Cách Ly)"
+        D13["Dept 13 (Nghiên Cứu)"]
+        D20["Dept 20 (Nghiền Dữ Liệu)"]
+        TEMP["/.omniclaw_temp"]
+    end
+
+    subgraph "Lõi Bọc Thép (Tin Cậy)"
+        ROUTER{"Master Router"}
+        D10["Dept 10 (An Ninh)"]
+        CORE[("Trí Nhớ Đồ Thị")]
+    end
+
+    WEB -->|"Cào Dữ liệu"| D13
+    USER -->|"Đọc File"| D20
+    D13 -->|"Nhốt vào Sandbox"| TEMP
+    D20 -->|"Nhốt vào Sandbox"| TEMP
+    TEMP -->|"Dept 10 Kiểm toán"| ROUTER
+    ROUTER -->|"Dữ liệu Đã Khử Trùng"| CORE
+```
 
 <br>
 
-**[⬅️ Quay Lại Trang Chủ Tiếng Việt (Home VN)](Home-VN)**
+**[⬅️ Quay lại Trang Chủ Tiếng Việt](Home-VN)**
