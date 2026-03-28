@@ -6,7 +6,7 @@
 
 ---
 
-### 🇺🇸 Index
+### Index
 
 * 🗺️ [**Master System Architecture**](Master-Index)
 
@@ -33,7 +33,7 @@
 
 ---
 
-### 🇻🇳 Tiếng Việt
+### Tiếng Việt
 
 * 🗺️ [**Sơ đồ Tổng thể Tập đoàn**](Master-Index-VN)
 
