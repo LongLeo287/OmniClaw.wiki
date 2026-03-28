@@ -2,7 +2,7 @@
 
 ### 🌐 Chọn Ngôn Ngữ / Select Language
 
-**[Tiếng Việt](Home-VN) | [Documentation](Home)**
+**[Tiếng Việt](Home-VN) | [English](Home)**
 
 </div>
 
