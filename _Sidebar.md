@@ -6,7 +6,7 @@
 
 ---
 
-### 🇺🇸 English Index
+### Index
 
 **1. Core Architecture**
 * [Monolithic OS Design](Monolithic-OS-Design)
@@ -31,7 +31,7 @@
 
 ---
 
-### 🇻🇳 Mục Lục Tiếng Việt
+### Mục Lục
 
 **1. Kiến Trúc Lõi**
 * [Kiến Trúc Nguyên Khối (Monolithic)](Monolithic-OS-Design-VN)
