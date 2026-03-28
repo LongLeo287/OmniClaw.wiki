@@ -2,29 +2,54 @@
 
 # 🛡️ Zero-Trust Model
 
-> **Document Classification: Security Standard**
+> **Document Classification: Level-3 Security**
 > 
-> AI OS CORP's critical regulation on isolating Local Data from the Internet environment, ensuring absolutely zero leakage of sensitive information.
+> This document establishes the foundational security doctrine of the **OmniClaw Syndicate**. It mandates that no Agent, Plugin, or payload is inherently trusted within the local environment.
 
 </div>
 
 ---
 
-## 1. Zero-Trust Philosophy
+## 1. The Threat of Autonomous AI
 
-AI OS operates on a fundamental principle: **Do not trust any external API, including OpenAI, Anthropic, or Google.**
+When giving an AI the ability to run shell commands and write files on your personal computer, the risk of catastrophic failure (accidental deletions, leaking API keys to GitHub, or executing malicious scraped code) is immense. 
 
-Master AIs (LLMs) are strictly treated as "Blind Reasoning Engines". They are only permitted to receive heavily filtered text snippets for processing and are never granted unrestricted read access to your Local hard drive.
+OmniClaw mitigates this through **Zero-Trust Architecture**: "Never trust, always verify."
 
----
+## 2. The Three Pillars of Local Security
 
-## 2. Isolation Protocol
+1.  **Air-Gapped Departments:** Departments cannot communicate directly. If Dept 13 scrapes a malicious script, it cannot accidentally pass it to Dept 22 to execute. All data must route through the Master AI for sanitization.
+2.  **API Key Volatility:** The `.env` file is strictly read-only during boot. Keys are loaded directly into RAM, encrypted, and never written to temporary files or log outputs.
+3.  **The "CEO Override" Checkpoint:** Destructive actions require explicit human confirmation (Y/N) in the terminal before Dept 22 can proceed.
 
-To enforce the Zero-Trust Model, every Agent must adhere to 3 strict barriers:
+## 3. The Sandbox Boundary
 
-1.  **Static Encryption:** Sensitive files (such as `.env` containing API Keys or password vaults) are strictly prohibited from entering the vector database for RAG processing.
-2.  **No-Payload-Upload:** When you command the AI to "Summarize this financial Excel file", the system runs local Python scripts to parse the numbers, reduces them to a concise text string, and only sends that string to the Master AI. The original file payload never leaves your machine.
-3.  **Agent Firewall:** Any outbound `requests.post()` or `curl` commands initiated by an Agent are monitored by Dept 10 (Strix Security). If the payload contains an API Key signature, the process is instantly `KILL`ed.
+```mermaid
+flowchart TD
+    subgraph "Untrusted Zone (External)"
+        WEB["Internet / URLs"]
+        USER["Untrusted Files"]
+    end
+
+    subgraph "OmniClaw Sandbox (Quarantine)"
+        D13["Dept 13 (Research)"]
+        D20["Dept 20 (Intake)"]
+        TEMP["/.omniclaw_temp"]
+    end
+
+    subgraph "Fortified Core (Trusted)"
+        ROUTER{"Master Router"}
+        D10["Dept 10 (Security)"]
+        CORE[("Graph Memory")]
+    end
+
+    WEB -->|"Scraped"| D13
+    USER -->|"Read"| D20
+    D13 -->|"Sandboxed Data"| TEMP
+    D20 -->|"Sandboxed Data"| TEMP
+    TEMP -->|"Dept 10 Audit"| ROUTER
+    ROUTER -->|"Sanitized Input"| CORE
+```
 
 <br>
 
