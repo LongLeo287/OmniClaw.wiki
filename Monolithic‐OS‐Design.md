@@ -1,8 +1,12 @@
+<div align="center">
+
 # 🏗️ Kiến Trúc Nguyên Khối (Monolithic OS Design)
 
 > **Phân Loại Tài Liệu: Lõi Cấp 1 (Level-1 Core)**
 > 
 > Trang này đặc tả kiến trúc cốt lõi của **AI OS CORP**, định hình phương thức hệ thống kết nối các Master AI (LLMs) với tài nguyên vật lý trên máy tính (Local Environment).
+
+</div>
 
 ---
 
