@@ -1,9 +1,9 @@
 <div align="center">
 
-🌌 Tập Đoàn Kỹ Thuật Số OmniClaw © 2026
+🌌 OmniClaw Syndicate © 2026
 
-[Trang Chủ Mã Nguồn](https://github.com/LongLeo287/OmniClaw) • [Không Gian Thảo Luận](https://github.com/LongLeo287/OmniClaw/discussions) • [Báo Cáo Lỗi (Issues)](https://github.com/LongLeo287/OmniClaw/issues)
+[Source Code Home](https://github.com/LongLeo287/OmniClaw) • [Discussions Hub](https://github.com/LongLeo287/OmniClaw/discussions) • [Report Issues](https://github.com/LongLeo287/OmniClaw/issues)
 
-*Hệ Điều Hành Đa Đặc Vụ Tự Trị — Vận hành bằng nguyên tắc Local Monolithic & Zero-Trust.*
+*Autonomous Multi-Agent OS — Powered by Local Monolithic & Zero-Trust principles.*
 
 </div>
