@@ -1,7 +1,10 @@
+<div align="center">
+
 ### 🌐 Chọn Ngôn Ngữ / Select Language
 
-*   🇻🇳 **[Tài Liệu Tiếng Việt (Vietnamese)](Home-VN)**
-*   🇺🇸 **[English Documentation (English)](Home)**
+**🇻🇳 [Tài Liệu Tiếng Việt](Home-VN) | 🇺🇸 [English Documentation](Home)**
+
+</div>
 
 ---
 
@@ -54,4 +57,9 @@
 *   [Tier-2 Plugin Development](Tier-2-Plugin-Dev)
 
 ---
-*💡 AI OS CORP Knowledge Base*
+
+<div align="center">
+
+*💡 AI OS CORP Knowledge Base © 2026*
+
+</div>
