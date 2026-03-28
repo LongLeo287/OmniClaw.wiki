@@ -1,60 +1,60 @@
 <div align="center">
 
-# 🏗️ Monolithic OS Design
+# 🏗️ Kiến Trúc Nguyên Khối (Monolithic OS Design)
 
-> **Document Classification: Level-1 Core**
+> **Phân Loại Tài Liệu: Lõi Cấp 1 (Level-1 Core)**
 > 
-> This page specifies the core architecture of **AI OS CORP**, defining how the system connects Master AIs (LLMs) with physical local resources (Local Environment).
+> Trang này đặc tả kiến trúc cốt lõi của **AI OS CORP**, định hình phương thức hệ thống kết nối các Master AI (LLMs) với tài nguyên vật lý trên máy tính (Local Environment).
 
 </div>
 
 ---
 
-## 1. Design Philosophy: Local Monolithic
+## 1. Triết Lý Thiết Kế: Nguyên Khối (Monolithic)
 
-Unlike the highly fragmented Microservices trend, AI OS strictly follows a **Local Monolithic** architecture. Why?
+Trái ngược với xu hướng Microservices phân mảnh phức tạp, AI OS theo đuổi kiến trúc **Nguyên khối cục bộ (Local Monolithic)**. Tại sao?
 
-*   **🎯 Single Source of Truth:** The Core, Plugins, and Agents (Departments) are entirely packaged within a single repository. You don't need to clone dozens of repos to run the system.
-*   **⚡ Zero-Latency:** The Master AI communicates directly with sub-agents via Function Calls on the same File System, completely eliminating Network I/O latency.
-*   **🚀 Universal Bootstrapper:** The monolithic design allows the `aios` command to bootstrap the entire ecosystem, inject extensions, and load models in a single execution.
+*   **🎯 Tập trung quản trị (Single Source of Truth):** Toàn bộ Core (Lõi), Plugins (Công cụ), và Agents (Phòng ban) được đóng gói trong một kho lưu trữ duy nhất. Sếp không cần clone hàng tá repo khác nhau để chạy hệ thống.
+*   **⚡ Zero-Latency (Độ trễ bằng 0):** Master AI giao tiếp trực tiếp với các phòng ban qua lời gọi hàm (Function Calls) trên cùng một File System, loại bỏ hoàn toàn độ trễ của API mạng (Network I/O).
+*   **🚀 Cỗ Máy Khởi Động (Universal Bootstrapper):** Kiến trúc nguyên khối cho phép trình khởi động `aios` kích hoạt toàn bộ hệ sinh thái, tự động tiêm extension và nạp model chỉ trong 1 thao tác duy nhất.
 
 ---
 
-## 2. Master AI Routing Protocol
+## 2. Giao Thức Định Tuyến (Master AI Routing)
 
-AI OS is not merely an LLM. It acts as a **Middleware Operating System** bridging humans and the AI Agent network.
+AI OS không phải là một LLM đơn thuần. Nó là một **Hệ Điều Hành (Middleware)** làm cầu nối giữa con người và mạng lưới Đặc vụ AI.
 
 ```mermaid
 graph TD
-    CEO[CEO / Director] -->|Text/Voice Command| UI(Frontend Layer: Claude CLI / Cursor / Gemini)
-    UI --> KERNEL{Router Layer: AI OS Kernel}
-    KERNEL -->|Analyze & Route| D10[Dept 10: Strix Security]
-    KERNEL -->|Analyze & Route| D13[Dept 13: Nova Research]
-    KERNEL -->|Analyze & Route| D20[Dept 20: Content Intake]
-    D10 -.->|Return Result| KERNEL
-    D13 -.->|Return Result| KERNEL
-    D20 -.->|Return Result| KERNEL
-    KERNEL -->|Synthesize & Report| UI
+    CEO[Giám Đốc / CEO] -->|Ra lệnh văn bản/Giọng nói| UI(Lớp Frontend: Claude CLI / Cursor / Gemini)
+    UI --> KERNEL{Lớp Router: AI OS Kernel}
+    KERNEL -->|Phân tích & Phân luồng| D10[Phòng 10: Strix Security]
+    KERNEL -->|Phân tích & Phân luồng| D13[Phòng 13: Nova Research]
+    KERNEL -->|Phân tích & Phân luồng| D20[Phòng 20: Content Intake]
+    D10 -.->|Trả kết quả| KERNEL
+    D13 -.->|Trả kết quả| KERNEL
+    D20 -.->|Trả kết quả| KERNEL
+    KERNEL -->|Tổng hợp & Báo cáo| UI
 ```
 
-**Execution Flow:**
+**Diễn giải luồng thực thi:**
 
-1.  **Frontend Layer:** The immediate environment where you input commands.
-2.  **Router Layer:** The OS intercepts the prompt, performs Intent Analysis, and delegates tasks to specialized departments.
-3.  **Worker Layer:** Sub-agents (CrewAI, Python daemons) run in the background, process local data, and return payloads to the core system.
+1.  **Lớp Frontend (Bề mặt giao tiếp):** Môi trường Sếp trực tiếp gõ lệnh.
+2.  **Lớp Router (Định tuyến trung tâm):** Hệ điều hành tiếp nhận, phân tích rã nhánh ý định (Intent Analysis) và quyết định giao việc cho phòng ban chuyên trách.
+3.  **Lớp Worker (Đặc vụ thực thi):** Các sub-agents chạy ngầm (CrewAI, Python daemon), cày cuốc dữ liệu thực tế và ném kết quả về cho hệ thống lõi.
 
 ---
 
-## 3. Session Lifecycle Management
+## 3. Quản Trị Vòng Đời Phiên (Session Lifecycle)
 
-The system operates on an **Ephemeral (Ghost)** principle—leaving absolutely no trace behind to guarantee Zero-Trust internal security.
+Hệ thống được thiết kế theo nguyên tắc **Bóng Ma (Ephemeral)** — đến không ai hay, đi không để lại dấu vết, nhằm bảo vệ tuyệt đối an ninh nội bộ (Zero-Trust).
 
-| Phase | Trigger Source | Core Activity |
+| Giai Đoạn | Nguồn Kích Hoạt | Hoạt Động Cốt Lõi |
 | :--- | :--- | :--- |
-| **1. Spin Up** | `aios` command | Loads Graph RAG (Memory), authenticates API Keys (RAM only), establishes MCP bridge. |
-| **2. Execution** | Task Processing | Master AI invokes departments. Intermediate data is generated and sandboxed in `/.aios_temp`. |
-| **3. Teardown** | Terminal Close | The `aios_deep_cleaner.py` daemon awakens. Wipes `/.aios_temp`, flushes env vars, and sanitizes Git Commits to prevent API Key leaks. |
+| **1. Khởi Động (Spin Up)** | Lệnh `aios` | Nạp Graph RAG (Trí nhớ), xác thực API Keys (chỉ lưu tạm trên RAM), thiết lập cầu nối MCP. |
+| **2. Thực Thi (Execution)** | Xử lý Task | Master AI gọi các phòng ban. Sinh ra các file dữ liệu trung gian và lưu tạm vào hộp cát `/.aios_temp`. |
+| **3. Hủy Diệt (Teardown)** | Đóng Terminal | Daemon tử thần `aios_deep_cleaner.py` trỗi dậy. Xóa sổ `/.aios_temp`, dọn dẹp biến môi trường, quét lại Git Commit để chặn API Key lọt ra Internet. |
 
 <br>
 
-**[⬅️ Back to English Home](Home)**
+**[⬅️ Quay Lại Trang Chủ Tiếng Việt (Home VN)](Home-VN)**
